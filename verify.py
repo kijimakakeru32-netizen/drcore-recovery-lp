@@ -289,6 +289,9 @@ def check_gtm(scan, page, source):
     assert all(token in loader_code for token in
                (GTM_CONTAINER_ID, 'dataLayer', 'gtm.start', 'gtm.js', 'https://www.googletagmanager.com/gtm.js?id=')) \
         and re.search(r'\.async\s*=\s*true', loader_code), 'Keep the standard asynchronous GTM dataLayer loader.'
+    click_policy = re.search(r"""['"]gtm\.blocklist['"]\s*:\s*\[\s*['"]lcl['"]\s*\]""", loader_code)
+    assert click_policy and click_policy.start() < loader_code.index("'gtm.start'"), \
+        'Block the shared link-click conversion trigger before GTM starts on Recovery pages.'
     assert len(head_children) >= 2 and head_children[0]['tag'] == 'meta' \
         and head_children[0]['attrs'].get('charset', '').lower() == 'utf-8' \
         and head_children[1] is loaders[0], 'Place the GTM head loader immediately after the charset meta.'

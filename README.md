@@ -122,6 +122,8 @@ FAQは、採用サイトではなくDr.core公式サービスサイトの構成�
 
 予約導線の既存 `recovery_trial_interest` イベント（`program`・`position`・`destination`）は引き続き `dataLayer` へ送ります。Clarityの直接埋め込みは追加していません。
 
+2026年11月27日時点の公開コンテナversion 27は、予約リンクのクリックごとにMetaの `Lead` を送信しており、予約完了を条件にしていません。Recoveryの全6ページではGTM起動前に `gtm.blocklist: ['lcl']` を設定し、この自動リンククリックトリガーを無効にしています。これはGoogleの[タグ実行制限](https://developers.google.com/tag-platform/tag-manager/restrict)で定義されたリンククリック型のみの制限です。独自の `recovery_trial_interest` はクリックの関心イベントであり、予約完了イベントには使用しません。予約完了の計測は外部予約システムで成功が確認された際に設定する必要があります。将来GTM側のクリックLeadを修正する際は、この制限もあわせて見直してください。
+
 ## 編集・ビルド
 
 - `templates/recovery-home.html`：トップページの構成・本文・共通部品の配置
