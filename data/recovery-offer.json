@@ -1,9 +1,9 @@
 {
-  "trial_price": 1000,
+  "trial_price": 3000,
   "trial_minutes": 60,
   "included": "体組成・姿勢診断付き",
-  "deadline": "2026-11-30",
-  "deadline_label": "11/30まで",
+  "deadline": "2026-12-28",
+  "deadline_label": "12/28まで",
   "button_label": "ストレッチ体験をWEB予約する",
   "web_note": "WEB予約簡単30秒",
   "reserve": "https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzMxNjcsMzY4N119XSwidmVyc2lvbiI6Mn0%3D",

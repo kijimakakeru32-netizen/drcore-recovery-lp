@@ -557,7 +557,7 @@ def check_home(scan, page=PAGE, store=None):
     check_faq(scan)
     check_store_identity(scan, page, store)
     check_store_navigation(scan, page)
-    assert has_amount(text, 1000), 'Missing first-trial price: 1,000.'
+    assert has_amount(text, 3000), 'Missing first-trial price: 3,000.'
     assert '入会金' not in price, 'Remove the enrollment-fee announcement from the pricing section.'
     assert not has_amount(price, 33000) and '体験当日のご入会' not in price, \
         'Do not retain the previous enrollment fee or same-day-only restriction.'
@@ -566,9 +566,9 @@ def check_home(scan, page=PAGE, store=None):
 
 def check_campaigns(scan, page, store=None):
     offer = json.loads((ROOT.parent / 'data/recovery-offer.json').read_text(encoding='utf-8'))
-    assert offer['trial_price'] == 1000 and offer['trial_minutes'] == 60 \
+    assert offer['trial_price'] == 3000 and offer['trial_minutes'] == 60 \
         and offer['included'] == '体組成・姿勢診断付き' \
-        and offer['deadline'] == '2026-11-30' and offer['deadline_label'] == '11/30まで' \
+        and offer['deadline'] == '2026-12-28' and offer['deadline_label'] == '12/28まで' \
         and offer['button_label'] == 'ストレッチ体験をWEB予約する' \
         and offer.get('reserve') == RESERVATION_URLS['all'] and offer.get('web_note') == 'WEB予約簡単30秒', \
         'The shared trial offer must retain its confirmed terms, top-page reservation URL and 30-second web note.'
@@ -640,7 +640,7 @@ def check_campaigns(scan, page, store=None):
             duration = item(top, 'cta-fixed__duration')
             price = item(top, 'cta-fixed__price')
             assert is_within(deadline, top) and compact(duration['text']) == '初回60分' \
-                and compact(price['text']) == '1,000円' \
+                and compact(price['text']) == '3,000円' \
                 and scan.elements.index(deadline) < scan.elements.index(duration) < scan.elements.index(price), \
                 'The floating CTA top must read deadline, trial duration, then price.'
             continue
@@ -655,8 +655,8 @@ def check_campaigns(scan, page, store=None):
         price = item(offer_block, 'campaign-offer-price')
         assert is_within(deadline, offer_block) and not is_within(deadline, anchor) \
             and scan.elements.index(deadline) < scan.elements.index(price) \
-            and compact(price['text']) == '初回1,000円キャンペーン実施中', \
-            'Full trial creatives must show the November deadline before the first-trial offer.'
+            and compact(price['text']) == '初回3,000円キャンペーン実施中', \
+            'Full trial creatives must show the confirmed campaign deadline before the first-trial offer.'
         photo = item(creative, 'campaign-photo')
         images = [element for element in scan.elements if element['tag'] == 'img' and is_within(element, photo)]
         assert len(images) == 1 and images[0]['attrs'].get('alt', '').strip(), \
@@ -689,7 +689,7 @@ def check_campaigns(scan, page, store=None):
     deadlines = [element for element in scan.elements if element['tag'] == 'time']
     assert len(deadlines) == 4 and all(element['attrs'].get('datetime') == offer['deadline']
                                      and compact(element['text']) == offer['deadline_label'] for element in deadlines), \
-        'Show exactly three full-banner deadlines and one floating deadline, fixed at November 30, 2026.'
+        'Show exactly three full-banner deadlines and one floating deadline, using the confirmed campaign date.'
     assert '10/31まで' not in compact(scan.text), 'Remove the previous campaign deadline from the LP.'
 
 
