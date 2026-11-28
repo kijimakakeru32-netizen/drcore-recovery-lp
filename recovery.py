@@ -4,7 +4,7 @@ import hashlib
 import html
 import json
 import re
-from recovery_sections import load_stores, read_data, render_sections, render_store_access, render_store_cards
+from recovery_sections import load_stores, read_data, render_sections, render_store_access, render_store_cards, trial_schedule
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -92,7 +92,7 @@ def render_voice_cards(voices, site_prefix='./'):
 
 
 def revision_assets(source):
-    for name in ['recovery.css', 'recovery-stores.css', 'recovery-campaign.css', 'recovery.js', 'voices.css', 'logo-transparent.svg', 'logo-dark.svg', 'concerns/golf-mobility.svg']:
+    for name in ['recovery.css', 'recovery-stores.css', 'recovery-campaign.css', 'recovery.js', 'recovery-offer.mjs', 'voices.css', 'logo-transparent.svg', 'logo-dark.svg', 'concerns/golf-mobility.svg']:
         revision = hashlib.sha256((DIST / 'assets' / name).read_bytes()).hexdigest()[:12]
         source = source.replace(f'assets/{name}"', f'assets/{name}?v={revision}"')
     return source
@@ -148,11 +148,12 @@ def build_voice_pages(voices, origin=''):
 def build_landing_page(voices, stores, origin='', store=None):
     """Use the approved template for the general LP and both full store LPs."""
     prefix = '../../' if store else './'
+    trial_price = '' if trial_schedule(store) else f'・{read_data("recovery-offer.json")["trial_price"]:,}円'
     title = f"Dr.core {store['name']}｜{store['station']}徒歩{store['minutes']}分・自重ストレッチ" if store else 'Dr.core｜自重ストレッチ・身体のメンテナンス'
     description = (
         f"Dr.core {store['name']}のマンツーマン自重ストレッチ。{store['access']}。"
         if store else '月島店・本八幡店で、自重ストレッチによる身体のメンテナンス。'
-    ) + f'通常プランは1回30分。初回体験は体組成・姿勢診断付きの60分・{read_data("recovery-offer.json")["trial_price"]:,}円。料金プランとWeb予約をご案内。'
+    ) + f'通常プランは1回30分。初回体験は体組成・姿勢診断付きの60分{trial_price}。料金プランとWeb予約をご案内。'
     hero_label = f'''<p class="hero-label"><span class="hero-store-name">{escape(store['name'])}</span><span class="hero-store-station">{escape(store['station'])} 徒歩{escape(store['minutes'])}分</span></p>''' if store else ''
     footer_links = f'<a href="{prefix}#top">トップページ</a>' + ''.join(f'<a href="{prefix}gyms/{escape(item["slug"])}/">{escape(item["name"])}</a>' for item in stores)
     metadata = ''

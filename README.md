@@ -25,13 +25,15 @@
 | トップ | [本八幡店の体験予約（2メニュー）](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzMxNjcsMzY4N119XSwidmVyc2lvbiI6Mn0%3D) | 341・3167、3687 |
 | お客様の声の記事 | [両店舗のストレッチ体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfSx7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9) | 本八幡：341・3687／月島：231・3688 |
 | 本八幡店 | [本八幡店の体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfV0sInZlcnNpb24iOjJ9) | 341・3687 |
-| 月島店 | [月島店の体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9) | 231・3688 |
+| 月島店 | [月島店の体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9&eid=BCTdPHym9alAmRD0QmzFYLFSsB9wgHx8) | 231・3688 |
 
 各URLの `view` に上記の店舗IDとコースIDが含まれます。予約データの `version` はいずれも2です。
 
 初回体験の概要の末尾・料金の後・ページ末尾の3箇所に、緑とゴールドの体験予約バナーを配置しています。「あなたの柔軟性に合わせて、マンツーマン。」の見出しに続き、「12/28まで」を「初回3,000円キャンペーン実施中」より先に表示します。左に既存のストレッチ写真と「まずは体験！60分」の円、右に「体験内容」を置き、「カウンセリング＆身体評価15分」「ストレッチ30分」「改善プラン提案15分」を紹介します。下部の大きなゴールドのボタンは「ストレッチ体験をWEB予約する」です。ボタン左上の案内は「WEB予約 簡単30秒」とし、CTAの数字は「12/28まで」と同じサンセリフ書体に統一しています。「体組成・姿勢診断付き」はボタンの外に添えています。ファーストビュー直下にはCTAを置きません。
 
-画面下の追従CTAはコンパクトな構成を維持し、上段に「12/28まで」「初回60分」「3,000円」の順で表示し、同じ予約ボタン文言を使います。診断内容の説明はボタンの外に保持し、追従表示では画面上から隠しています。追従CTAはファーストビューを通過すると表示されます。体験の時間・診断内容・価格・キャンペーン期日・ボタン文言・体験内容の内訳とアイコンは `data/recovery-offer.json` から読み込み、`recovery_sections.py` で生成します。期日は2026年12月28日固定で、毎月の自動延長は行いません。初回体験60分は15分・30分・15分の合計で、通常プランの1回30分とは分けて表示しています。お客様の声の記事内にある予約ボタンは、従来の「初回体験予約」を維持しています。
+画面下の追従CTAはコンパクトな構成を維持し、上段に「12/28まで」「初回60分」「3,000円」の順で表示し、同じ予約ボタン文言を使います。診断内容の説明はボタンの外に保持し、追従表示では画面上から隠しています。追従CTAはファーストビューを通過すると表示されます。体験の時間・診断内容・価格・キャンペーン期日・ボタン文言・体験内容の内訳とアイコンは `data/recovery-offer.json` から読み込み、`recovery_sections.py` で生成します。共通キャンペーンの期日は2026年12月28日固定で、毎月の自動延長は行いません。初回体験60分は15分・30分・15分の合計で、通常プランの1回30分とは分けて表示しています。お客様の声の記事内にある予約ボタンは、従来の「初回体験予約」を維持しています。
+
+本八幡店は店舗別の期間設定を使用します。日本時間2026年11月30日0時より前は体験1,000円・11/30まで、それ以降は体験3,000円・12/28までです。設定は `data/recovery-offer.json` の `store_schedules.motoyawata` で管理します。生成時は現在の期間に合わせ、閲覧時にも `recovery-offer.mjs` が全4箇所の料金・期限をまとめて更新します。開いたままの切替と、画面復帰時の更新に対応しています。本八幡店の検索・OG説明文は料金を含めない案内とし、JavaScript無効時には両期間の料金を案内します。
 
 3つのLPのヘッダーは初期表示では隠し、120px以上スクロールすると中央ロゴとメニューボタンを固定表示します。ページ上部に戻ると再び隠れます。ヘッダー用の空白は設けません。ファーストビューの左上には既存の白いDr.coreロゴ `logo-transparent.svg` を配置し、初期表示から見えるようにしています。表示幅はスマートフォン112px・PC124pxで、通常のヘッダーロゴ126px・142pxより少し小さくしています。店舗ページの店舗名・駅徒歩は白ロゴの下に配置します。スマートフォンのメインビジュアルは `100svh` で1画面を占め、左下にコピーを重ねています。3つの特徴はその後に続き、スクロールすると表示されます。その直下にCTAは置かず、お悩みセクションへつなげています。
 

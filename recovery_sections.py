@@ -1,6 +1,7 @@
 """Shared Recovery campaign, price and trainer sections for the static build."""
 import html
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -19,8 +20,38 @@ def reservation_url(store=None):
     return store['reserve'] if store else read_data('recovery-offer.json')['reserve']
 
 
-def trial_cta(position, href='#trial'):
+def trial_schedule(store=None):
     offer = read_data('recovery-offer.json')
+    schedule = offer.get('store_schedules', {}).get(store['slug']) if store else None
+    if not schedule:
+        return None
+    return {
+        **schedule,
+        'after': {key: offer[key] for key in ('trial_price', 'deadline', 'deadline_label')},
+    }
+
+
+def trial_offer(store=None, now=None):
+    offer = read_data('recovery-offer.json')
+    schedule = trial_schedule(store)
+    instant = now if now is not None else datetime.now(timezone.utc)
+    if schedule and instant < datetime.fromisoformat(schedule['switch_at']):
+        offer.update(schedule['before'])
+    return offer
+
+
+def render_trial_schedule(store=None):
+    schedule = trial_schedule(store)
+    if not schedule:
+        return ''
+    payload = json.dumps(schedule, ensure_ascii=False).replace('<', '\\u003c')
+    return f'''<script type="application/json" id="trial-offer-schedule">{payload}</script>
+<script type="module" src="./assets/recovery-offer.mjs"></script>
+<noscript><style>.campaign-offer,.cta-fixed__top{{display:none}}</style><p class="wrap">本八幡店の初回体験：11月29日までは1,000円（11/30までのキャンペーン表示）、11月30日からは3,000円（12/28まで）。切替日時は日本時間です。</p></noscript>'''
+
+
+def trial_cta(position, href='#trial', offer=None):
+    offer = offer if offer is not None else trial_offer()
     external = ' target="_blank" rel="noopener" data-reservation' if href.startswith('https://') else ''
     top = f'''<span class="cta-fixed__top"><time datetime="{escape(offer['deadline'])}">{escape(offer['deadline_label'])}</time><span class="cta-fixed__duration">初回<strong>{offer['trial_minutes']}</strong>分</span><span class="cta-fixed__price"><b>{offer['trial_price']:,}</b><span>円</span></span></span>''' if position == 'sticky' else ''
     return f'''<a class="cta-fixed" href="{escape(href)}"{external} data-position="{escape(position)}"><span class="cta-fixed__inner">{top}<span class="cta-fixed__main">{escape(offer['button_label'])}<i class="cta-fixed__arrow" aria-hidden="true">&#9656;</i></span></span></a>'''
@@ -39,18 +70,18 @@ def campaign_laurel():
     return '''<svg class="campaign-laurel" viewBox="0 0 36 80" fill="currentColor" aria-hidden="true"><path d="M27 76C8 56 8 30 25 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 11c-9-2-12 5-9 11 7-1 11-5 9-11M17 24C7 23 5 30 10 36c6-2 10-6 7-12M12 39C2 40 2 48 8 52c6-3 8-9 4-13M13 55C4 59 7 67 14 68c5-5 5-10-1-13M25 17c8 1 8 9 2 13-5-3-6-8-2-13M20 32c9 2 8 10 1 13-5-4-5-9-1-13M20 49c9 2 9 9 2 13-5-3-6-8-2-13M25 65c9-1 12 5 9 11-6 1-10-3-9-11"/></svg>'''
 
 
-def trial_banner(position, href='#trial'):
-    offer = read_data('recovery-offer.json')
+def trial_banner(position, href='#trial', offer=None):
+    offer = offer if offer is not None else trial_offer()
     classes = f'campaign-banner campaign-banner--{escape(position)}'
     description = f'<p class="campaign-banner-description">{escape(offer["included"])}</p>'
     web_note = escape(offer['web_note']).replace('WEB予約', 'WEB予約<br>', 1)
     if position == 'sticky':
-        return f'''<div class="{classes}"><div class="wrap campaign-banner-inner">{description}{trial_cta(position, href)}</div></div>'''
+        return f'''<div class="{classes}"><div class="wrap campaign-banner-inner">{description}{trial_cta(position, href, offer)}</div></div>'''
     steps = []
     for step in offer['experience']:
         label = escape(step['label']).replace('＆', '＆<br>')
         steps.append(f'''<li data-trial-step="{escape(step['id'])}" data-minutes="{step['minutes']}"><span class="campaign-step-icon">{campaign_icon(step['icon'])}</span><span class="campaign-step-label">{label}</span><span class="campaign-step-minutes"><strong>{step['minutes']}</strong>分</span></li>''')
-    return f'''<div class="{classes}"><div class="wrap campaign-banner-inner"><div class="campaign-creative"><p class="campaign-headline">あなたの柔軟性に合わせて、<span>マンツーマン。</span></p><div class="campaign-offer">{campaign_laurel()}<time datetime="{escape(offer['deadline'])}">{escape(offer['deadline_label'])}</time><p class="campaign-offer-price"><span>初回</span><strong>{offer['trial_price']:,}</strong><span>円</span><span class="campaign-offer-caption">キャンペーン実施中</span></p>{campaign_laurel()}</div><div class="campaign-content"><figure class="campaign-photo"><picture><source media="(max-width:560px)" srcset="./assets/recovery-hero-portrait.jpg"><img src="./assets/recovery-first-visit-plan.png" alt="トレーナーに支えてもらい、TRXで身体を伸ばす女性" width="958" height="737" loading="lazy" decoding="async"></picture><figcaption class="campaign-duration"><span>まずは体験！</span><strong>{offer['trial_minutes']}<small>分</small></strong></figcaption></figure><div class="campaign-experience"><h3>体験内容</h3><ol class="campaign-steps">{''.join(steps)}</ol>{description}</div></div><div class="campaign-action"><span class="campaign-web-note">{web_note}</span>{trial_cta(position, href)}</div></div></div></div>'''
+    return f'''<div class="{classes}"><div class="wrap campaign-banner-inner"><div class="campaign-creative"><p class="campaign-headline">あなたの柔軟性に合わせて、<span>マンツーマン。</span></p><div class="campaign-offer">{campaign_laurel()}<time datetime="{escape(offer['deadline'])}">{escape(offer['deadline_label'])}</time><p class="campaign-offer-price"><span>初回</span><strong>{offer['trial_price']:,}</strong><span>円</span><span class="campaign-offer-caption">キャンペーン実施中</span></p>{campaign_laurel()}</div><div class="campaign-content"><figure class="campaign-photo"><picture><source media="(max-width:560px)" srcset="./assets/recovery-hero-portrait.jpg"><img src="./assets/recovery-first-visit-plan.png" alt="トレーナーに支えてもらい、TRXで身体を伸ばす女性" width="958" height="737" loading="lazy" decoding="async"></picture><figcaption class="campaign-duration"><span>まずは体験！</span><strong>{offer['trial_minutes']}<small>分</small></strong></figcaption></figure><div class="campaign-experience"><h3>体験内容</h3><ol class="campaign-steps">{''.join(steps)}</ol>{description}</div></div><div class="campaign-action"><span class="campaign-web-note">{web_note}</span>{trial_cta(position, href, offer)}</div></div></div></div>'''
 
 
 def render_pricing():
@@ -124,12 +155,14 @@ def render_booking_content(markup, store=None):
 
 def render_sections(source, store=None):
     destination = reservation_url(store)
+    offer = trial_offer(store)
     replacements = {
         '{{RESERVATION_URL}}': escape(destination),
-        '{{CTA_INTRO}}': trial_banner('intro', destination),
-        '{{CTA_PRICE}}': trial_banner('price', destination),
-        '{{CTA_BOTTOM}}': trial_banner('bottom', destination),
-        '{{CTA_STICKY}}': trial_banner('sticky', destination),
+        '{{CTA_INTRO}}': trial_banner('intro', destination, offer),
+        '{{CTA_PRICE}}': trial_banner('price', destination, offer),
+        '{{CTA_BOTTOM}}': trial_banner('bottom', destination, offer),
+        '{{CTA_STICKY}}': trial_banner('sticky', destination, offer),
+        '{{TRIAL_OFFER_SCHEDULE}}': render_trial_schedule(store),
         '{{RATE_PLANS}}': render_pricing(),
         '{{TRAINER_CARDS}}': render_trainers(),
         '{{RECOVERY_FAQ}}': render_booking_content((ROOT / 'templates/partials/recovery-faq.html').read_text(encoding='utf-8'), store),
