@@ -65,8 +65,8 @@ SECTION_ORDER = (
 )
 HOME_COPY = {
     'top': (
-        '自重ストレッチでしなやかに動ける身体へ',
-        '器具に支えられながら、自分では届かないところまで。30分のマンツーマン自重ストレッチ',
+        'ペアストレッチでしなやかに動ける身体へ',
+        '器具に支えられながら、自分では届かないところまで。30分のマンツーマンペアストレッチ',
         '完全予約制マンツーマン',
         '30分だから通いやすい',
         '平日10〜15時1回4,750円〜',
@@ -365,8 +365,8 @@ def check_page(page):
     naming_text = ''.join(scan.text) + ''.join(scan.metadata.values()) + ''.join(
         element['attrs'].get(field, '') for element in scan.elements for field in ('alt', 'aria-label', 'title')
     )
-    assert not re.search(r'リカバリーストレッチ|ストレッチ専門プラン|パーソナルストレッチ', naming_text), \
-        'Use the unified Japanese service name 自重ストレッチ.'
+    assert not re.search(r'自重ストレッチ|リカバリーストレッチ|ストレッチ専門プラン|パーソナルストレッチ', naming_text), \
+        'Use the unified Japanese service name ペアストレッチ.'
     # Publication URLs and asset paths retain their compatibility identifiers.
     # Check rendered copy (including aria-hidden copy), readable metadata and
     # accessible labels without rejecting those technical URL values.
@@ -414,7 +414,7 @@ def check_home(scan, page=PAGE, store=None):
                   if element['tag'] == 'span' and has_class(element, 'hero-title-line')
                   and is_within(element, heading)]
     assert [compact(element['text']) for element in hero_lines] == [
-        '自重ストレッチで', 'しなやかに動ける身体へ'
+        'ペアストレッチで', 'しなやかに動ける身体へ'
     ], 'The main headline must preserve its two explicit, punctuation-free lines.'
     point_lists = [element for element in scan.elements
                    if has_class(element, 'hero-points')]
@@ -916,7 +916,7 @@ def check_faq(scan):
         'Do not duplicate the trial-amenities question.'
     training_questions = [question for question in questions if 'トレーニング' in compact(question['text'])]
     assert len(training_questions) == 1 and all(phrase in compact(training_questions[0]['text']) for phrase in
-        ('自重ストレッチだけ', 'ご希望の方に限り', '別のトレーニングプラン')), \
+        ('ペアストレッチだけ', 'ご希望の方に限り', '別のトレーニングプラン')), \
         'Explain the separate training service only for customers who request it in the FAQ.'
 
 
@@ -931,7 +931,7 @@ def check_store_identity(scan, page, store=None):
     hero_labels = [element for element in scan.elements
                    if has_class(element, 'hero-label') and is_within(element, hero)]
     if not store:
-        assert not hero_labels and 'Dr.coreの自重ストレッチ' not in compact(hero['text']), \
+        assert not hero_labels and 'Dr.coreのペアストレッチ' not in compact(hero['text']), \
             'Remove the entire top-page hero label while retaining store labels.'
         assert 'access' not in scan.ids, 'The top page must not present one store as its sole access location.'
         return

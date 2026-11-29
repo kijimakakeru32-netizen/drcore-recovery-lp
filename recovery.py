@@ -149,10 +149,10 @@ def build_landing_page(voices, stores, origin='', store=None):
     """Use the approved template for the general LP and both full store LPs."""
     prefix = '../../' if store else './'
     trial_price = '' if trial_schedule(store) else f'・{read_data("recovery-offer.json")["trial_price"]:,}円'
-    title = f"Dr.core {store['name']}｜{store['station']}徒歩{store['minutes']}分・自重ストレッチ" if store else 'Dr.core｜自重ストレッチ・身体のメンテナンス'
+    title = f"Dr.core {store['name']}｜{store['station']}徒歩{store['minutes']}分・ペアストレッチ" if store else 'Dr.core｜ペアストレッチ・身体のメンテナンス'
     description = (
-        f"Dr.core {store['name']}のマンツーマン自重ストレッチ。{store['access']}。"
-        if store else '月島店・本八幡店で、自重ストレッチによる身体のメンテナンス。'
+        f"Dr.core {store['name']}のマンツーマンペアストレッチ。{store['access']}。"
+        if store else '月島店・本八幡店で、ペアストレッチによる身体のメンテナンス。'
     ) + f'通常プランは1回30分。初回体験は体組成・姿勢診断付きの60分{trial_price}。料金プランとWeb予約をご案内。'
     hero_label = f'''<p class="hero-label"><span class="hero-store-name">{escape(store['name'])}</span><span class="hero-store-station">{escape(store['station'])} 徒歩{escape(store['minutes'])}分</span></p>''' if store else ''
     footer_links = f'<a href="{prefix}#top">トップページ</a>' + ''.join(f'<a href="{prefix}gyms/{escape(item["slug"])}/">{escape(item["name"])}</a>' for item in stores)
