@@ -22,7 +22,7 @@
 
 | ページ | 予約先 | 店舗ID・コースID |
 | --- | --- | --- |
-| トップ | [本八幡店の体験予約（2メニュー）](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzMxNjcsMzY4N119XSwidmVyc2lvbiI6Mn0%3D) | 341・3167、3687 |
+| トップ | [本八幡店のストレッチ体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfV0sInZlcnNpb24iOjJ9) | 341・3687 |
 | お客様の声の記事 | [両店舗のストレッチ体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfSx7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9) | 本八幡：341・3687／月島：231・3688 |
 | 本八幡店 | [本八幡店の体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfV0sInZlcnNpb24iOjJ9) | 341・3687 |
 | 月島店 | [月島店の体験予約](https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9&eid=BCTdPHym9alAmRD0QmzFYLFSsB9wgHx8) | 231・3688 |
