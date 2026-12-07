@@ -17,7 +17,7 @@ HERO_PHOTO = ROOT / 'assets/recovery-hero-portrait.jpg'
 HERO_LOGO = ROOT / 'assets/logo-transparent.svg'
 GTM_CONTAINER_ID = 'GTM-TJ8DFDN6'
 RESERVATION_URLS = {
-    'all': 'https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfV0sInZlcnNpb24iOjJ9',
+    'all': 'https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfSx7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9',
     'voice': 'https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfSx7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9',
     'tsukishima': 'https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjoyMzEsImNvdXJzZUlkcyI6WzM2ODhdfV0sInZlcnNpb24iOjJ9&eid=BCTdPHym9alAmRD0QmzFYLFSsB9wgHx8',
     'motoyawata': 'https://reserve.quick-reserve.com/core?view=eyJzdG9yZXMiOlt7ImlkIjozNDEsImNvdXJzZUlkcyI6WzM2ODddfV0sInZlcnNpb24iOjJ9',
