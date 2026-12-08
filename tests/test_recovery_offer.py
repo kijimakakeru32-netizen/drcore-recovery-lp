@@ -9,13 +9,13 @@ class TrialOfferTests(unittest.TestCase):
         stores = [None, *load_stores()]
         for instant, motoyawata_price in (
             ('2026-11-29T14:59:59.999999+00:00', 1000),
-            ('2026-11-29T15:00:00+00:00', 3000),
-            ('2026-12-29T00:00:00+09:00', 3000),
+            ('2026-11-29T15:00:00+00:00', 2000),
+            ('2026-12-29T00:00:00+09:00', 2000),
         ):
             for store in stores:
                 slug = store['slug'] if store else 'home'
                 with self.subTest(store=slug, instant=instant):
-                    expected_price = motoyawata_price if slug == 'motoyawata' else 3000
+                    expected_price = motoyawata_price if slug == 'motoyawata' else 2000
                     offer = trial_offer(store, datetime.fromisoformat(instant))
                     self.assertEqual(offer['trial_price'], expected_price)
                     self.assertEqual(

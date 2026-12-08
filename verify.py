@@ -567,7 +567,7 @@ def check_home(scan, page=PAGE, store=None):
 
 def check_campaigns(scan, page, store=None):
     common_offer = json.loads((ROOT.parent / 'data/recovery-offer.json').read_text(encoding='utf-8'))
-    assert common_offer['trial_price'] == 3000 and common_offer['trial_minutes'] == 60 \
+    assert common_offer['trial_price'] == 2000 and common_offer['trial_minutes'] == 60 \
         and common_offer['included'] == '体組成・姿勢診断付き' \
         and common_offer['deadline'] == '2026-12-28' and common_offer['deadline_label'] == '12/28まで' \
         and common_offer['button_label'] == 'ストレッチ体験をWEB予約する' \
@@ -582,7 +582,7 @@ def check_campaigns(scan, page, store=None):
         assert schedule == {
             'switch_at': '2026-11-30T00:00:00+09:00',
             'before': {'trial_price': 1000, 'deadline': '2026-11-30', 'deadline_label': '11/30まで'},
-            'after': {'trial_price': 3000, 'deadline': '2026-12-28', 'deadline_label': '12/28まで'},
+            'after': {'trial_price': 2000, 'deadline': '2026-12-28', 'deadline_label': '12/28まで'},
         }, 'Keep the confirmed Motoyawata campaign transition and Japan time.'
         assert len(configurations) == len(schedule_scripts) == 1 \
             and configurations[0]['attrs'].get('type') == 'application/json' \

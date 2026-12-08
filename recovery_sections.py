@@ -47,7 +47,7 @@ def render_trial_schedule(store=None):
     payload = json.dumps(schedule, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<script type="application/json" id="trial-offer-schedule">{payload}</script>
 <script type="module" src="./assets/recovery-offer.mjs"></script>
-<noscript><style>.campaign-offer,.cta-fixed__top{{display:none}}</style><p class="wrap">本八幡店の初回体験：11月29日までは1,000円（11/30までのキャンペーン表示）、11月30日からは3,000円（12/28まで）。切替日時は日本時間です。</p></noscript>'''
+<noscript><style>.campaign-offer,.cta-fixed__top{{display:none}}</style><p class="wrap">本八幡店の初回体験：11月29日までは{schedule['before']['trial_price']:,}円（{escape(schedule['before']['deadline_label'])}のキャンペーン表示）、11月30日からは{schedule['after']['trial_price']:,}円（{escape(schedule['after']['deadline_label'])}）。切替日時は日本時間です。</p></noscript>'''
 
 
 def trial_cta(position, href='#trial', offer=None):
